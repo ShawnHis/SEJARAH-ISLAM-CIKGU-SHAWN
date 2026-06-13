@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerbang Interaktif Sejarah Islam - Tingkatan 6</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Cinzel & Plus Jakarta Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Cinzel', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #064e3b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d97706;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f59e0b;
+        }
+        
+        /* Perspective for 3D Flashcard flip */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body class="bg-emerald-950 text-emerald-50 font-sans min-h-screen flex flex-col selection:bg-amber-500 selection:text-emerald-950">
+
+    <!-- Header / Nav -->
+    <header class="border-b border-amber-500/30 bg-emerald-900/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="p-2 bg-amber-500 text-emerald-950 rounded-lg font-bold shadow-lg shadow-amber-500/20">
+                    STPM
+                </div>
+                <div>
+                    <h1 class="font-serif text-xl md:text-2xl font-bold tracking-wide text-amber-400">GERBANG SEJARAH ISLAM</h1>
+                    <p class="text-xs text-emerald-300 font-medium">Bahagian A: Ekonomi, Institusi & Perkembangan Sains/Teknologi</p>
+                </div>
+            </div>
+            
+            <!-- Navigation Tabs -->
+            <nav class="flex bg-emerald-950/80 p-1 rounded-full border border-emerald-700/50">
+                <button onclick="switchTab('nota')" id="tab-nota" class="tab-btn px-4 py-1.5 rounded-full text-sm font-semibold transition-all duration-300 bg-amber-500 text-emerald-950 shadow-md">
+                    Nota Ringkas
+                </button>
+                <button onclick="switchTab('kad')" id="tab-kad" class="tab-btn px-4 py-1.5 rounded-full text-sm font-semibold transition-all duration-300 text-emerald-300 hover:text-emerald-50">
+                    Kad Imbasan
+                </button>
+                <button onclick="switchTab('kuiz')" id="tab-kuiz" class="tab-btn px-4 py-1.5 rounded-full text-sm font-semibold transition-all duration-300 text-emerald-300 hover:text-emerald-50">
+                    Uji Diri (Kuiz)
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-8">
+        
+        <!-- ================= NOTA RINGKAS VIEW ================= -->
+        <section id="view-nota" class="tab-view space-y-8">
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="text-amber-400 text-sm font-bold tracking-widest uppercase">Mod Pembelajaran</span>
+                <h2 class="text-3xl font-serif font-bold text-white">Panduan Rujukan Pantas Sejarah</h2>
+                <p class="text-emerald-200">Susunan semula huraian dan isi penting bagi persediaan menghadapi peperiksaan bertulis STPM Sejarah Islam.</p>
+            </div>
+
+            <!-- Grid Sub-Topik -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Kategori 1: Khalifah Umar bin Abdul Aziz (Ekonomi & Kebajikan) -->
+                <div class="bg-emerald-900/40 border border-emerald-800 rounded-2xl p-6 shadow-xl space-y-4">
+                    <div class="flex items-center gap-3 border-b border-emerald-800 pb-3">
+                        <span class="text-2xl">🕌</span>
+                        <h3 class="font-serif text-lg font-bold text-amber-400">Pemerintahan Khalifah Umar bin Abdul Aziz</h3>
+                    </div>
+                    <div class="space-y-4 text-sm divide-y divide-emerald-800/50">
+                        <!-- S1 -->
+                        <div class="pt-2">
+                            <span class="text-xs font-semibold text-amber-500">SOALAN 1 • DASAR BAITULMAL</span>
+                            <h4 class="font-bold text-white mt-1 mb-2">Penerusan Dasar Khulafa al-Rasyidin dalam Baitulmal:</h4>
+                            <ul class="list-disc list-inside space-y-2 text-emerald-200 pl-2">
+                                <li><strong>Menguruskan dana-dana Islam:</strong> Sumber utama seperti zakat, jizyah (ufti), kharaj, usyur (cukai tanah/perniagaan), dan ganimah dianggap sebagai amanah Allah, bukannya hak peribadi kerajaan.</li>
+                                <li><strong>Ketelusan dalam pengurusan harta:</strong> Mengelakkan salah guna kuasa dalam kalangan pegawai melalui kewajipan mengisytiharkan harta dan kuasa mereka.</li>
+                            </ul>
+                        </div>
+                        <!-- S2 -->
+                        <div class="pt-4">
+                            <span class="text-xs font-semibold text-amber-500">SOALAN 2 • DASAR PERCUKAIAN</span>
+                            <h4 class="font-bold text-white mt-1 mb-2">Dasar Percukaian Khalifah Umar bin Abdul Aziz:</h4>
+                            <ul class="list-disc list-inside space-y-2 text-emerald-200 pl-2">
+                                <li><strong>Pengurusan semula sumber cukai:</strong> Menghapuskan cukai jizyah ke atas golongan Mawali (orang bukan Arab yang memeluk Islam) bagi menegakkan keadilan sosial.</li>
+                                <li><strong>Memperkukuh Baitulmal:</strong> Mengekalkan kutipan cukai Kharaj ke atas semua pemilik tanah (tanah kharaj) tanpa mengira sempadan agama mereka.</li>
+                            </ul>
+                        </div>
+                        <!-- S3 -->
+                        <div class="pt-4">
+                            <span class="text-xs font-semibold text-amber-500">SOALAN 3 • PERDAGANGAN & KEBAJIKAN</span>
+                            <h4 class="font-bold text-white mt-1 mb-2">Pembentukan Negara Berkebajikan dalam Perdagangan:</h4>
+                            <ul class="list-disc list-inside space-y-2 text-emerald-200 pl-2">
+                                <li><strong>Merangsang aktiviti perdagangan:</strong> Menyediakan kemudahan logistik seperti rumah persinggahan (karavan/hotel) dan tempat perlindungan sementara untuk pedagang.</li>
+                                <li><strong>Penyelarasan sistem ekonomi:</strong> Menyeragamkan sistem sukat dan timbangan di pasar demi menjamin keadilan serta mengelakkan manipulasi atau penipuan.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kategori 2: Empayar Mughal & Pemindahan Ilmu Andalus -->
+                <div class="space-y-6">
+                    <!-- Mughal (Aurangzeb) -->
+                    <div class="bg-emerald-900/40 border border-emerald-800 rounded-2xl p-6 shadow-xl space-y-4">
+                        <div class="flex items-center gap-3 border-b border-emerald-800 pb-3">
+                            <span class="text-2xl">👑</span>
+                            <h3 class="font-serif text-lg font-bold text-amber-400">Pemerintahan Maharaja Aurangzeb (India)</h3>
+                        </div>
+                        <div class="space-y-4 text-sm divide-y divide-emerald-800/50">
+                            <!-- S4 -->
+                            <div class="pt-2">
+                                <span class="text-xs font-semibold text-amber-500">SOALAN 4 • PERKEMBANGAN PERDAGANGAN</span>
+                                <h4 class="font-bold text-white mt-1 mb-2">Faktor Perkembangan Sektor Perdagangan di India:</h4>
+                                <ul class="list-disc list-inside space-y-2 text-emerald-200 pl-2">
+                                    <li><strong>Infrastruktur yang lengkap:</strong> Menaiktaraf jalan raya, membina pasar, menyediakan bekalan air bersih, serta jaminan keselamatan yang ketat di laluan dagangan.</li>
+                                    <li><strong>Hubungan luar yang progresif:</strong> Menjalinkan hubungan diplomatik dan perdagangan bersama kuasa Barat (Belanda, Portugis, British, Perancis).</li>
+                                </ul>
+                            </div>
+                            <!-- S5 -->
+                            <div class="pt-4">
+                                <span class="text-xs font-semibold text-amber-500">SOALAN 5 • PEMBAHARUAN CUKAI</span>
+                                <h4 class="font-bold text-white mt-1 mb-2">Pembaharuan Dasar Percukaian Aurangzeb:</h4>
+                                <ul class="list-disc list-inside space-y-2 text-emerald-200 pl-2">
+                                    <li><strong>Penghapusan cukai membebankan:</strong> Memansuhkan hampir 80 jenis cukai tidak syarie termasuk cukai pengangkutan (rahdari) dan cukai sewaan perniagaan.</li>
+                                    <li><strong>Pelaksanaan semula cukai Jizyah:</strong> Mengembalikan kutipan jizyah ke atas golongan zimmi (bukan Islam) berdasarkan pertimbangan politik, sosial, dan kewangan semasa.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Andalus ke Eropah -->
+                    <div class="bg-emerald-900/40 border border-emerald-800 rounded-2xl p-6 shadow-xl space-y-4">
+                        <div class="flex items-center gap-3 border-b border-emerald-800 pb-3">
+                            <span class="text-2xl">⛵</span>
+                            <h3 class="font-serif text-lg font-bold text-amber-400">Pengaliran Ilmu: Andalus ke Eropah</h3>
+                        </div>
+                        <div class="space-y-4 text-sm divide-y divide-emerald-800/50">
+                            <!-- S6 & S7 & S8 -->
+                            <div class="pt-2">
+                                <span class="text-xs font-semibold text-amber-500">SOALAN 6, 7 & 8 • SAINS & TEKNOLOGI</span>
+                                <h4 class="font-bold text-white mt-1 mb-2">Faktor, Kesan, dan Teknologi yang Dipindahkan:</h4>
+                                <ul class="list-disc list-inside space-y-2 text-emerald-200 pl-2">
+                                    <li><strong>Faktor Pengaliran:</strong> Naungan aktif pemerintah (seperti membina perpustakaan dan universiti) serta hubungan diplomatik/aktiviti penterjemahan di kota Toledo dan Sicily.</li>
+                                    <li><strong>Kesan Penyebaran:</strong> Karya Islam menjadi inspirasi tokoh Barat (Roger Bacon, Da Vinci) serta mendorong penubuhan universiti awal (seperti Universiti Toledo).</li>
+                                    <li><strong>Teknologi Utama:</strong> Teknologi pertanian (sistem irigasi, kincir angin/air) dan teknologi navigasi (astrolab, kompas, kartografi) yang memacu Zaman Penjelajahan Eropah.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= KAD IMBASAN (FLASHCARDS) VIEW ================= -->
+        <section id="view-kad" class="tab-view hidden space-y-8">
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="text-amber-400 text-sm font-bold tracking-widest uppercase">Mod Hafalan Aktif</span>
+                <h2 class="text-3xl font-serif font-bold text-white">Kad Imbasan Interaktif</h2>
+                <p class="text-emerald-200">Uji ingatan anda secara sistematik. Baca soalan di kad bawah, fikirkan jawapannya, kemudian klik pada kad untuk menyemak ketepatan huraian anda.</p>
+            </div>
+
+            <!-- Carousel Wrapper -->
+            <div class="max-w-xl mx-auto">
+                <!-- Card Container 3D -->
+                <div class="perspective-1000 w-full h-[360px] cursor-pointer group" onclick="flipCard()">
+                    <div id="flashcard-inner" class="transform-style-3d transition-transform duration-500 w-full h-full relative">
+                        
+                        <!-- Front Side (Question) -->
+                        <div class="absolute inset-0 bg-gradient-to-br from-emerald-800 to-emerald-900 border-2 border-amber-500 rounded-2xl p-8 flex flex-col justify-between shadow-2xl backface-hidden">
+                            <div class="flex justify-between items-center text-xs text-amber-400 font-bold tracking-wider">
+                                <span id="card-index-label">SOALAN 1 DARIPADA 8</span>
+                                <span class="bg-amber-500/10 px-2.5 py-1 rounded text-amber-300">4 MARKAH</span>
+                            </div>
+                            
+                            <div class="my-auto space-y-4 text-center">
+                                <p class="text-xs text-emerald-300 uppercase tracking-widest font-bold">SOALAN</p>
+                                <h3 id="card-question-text" class="text-lg md:text-xl font-bold leading-relaxed text-white">
+                                    Nyatakan dua dasar pengurusan Baitulmal yang dilaksanakan oleh Khalifah Umar bin Abdul Aziz yang merupakan penerusan dasar kerajaan Khulafa al-Rasyidin.
+                                </h3>
+                            </div>
+                            
+                            <div class="text-center text-xs text-emerald-400 animate-pulse font-medium">
+                                👆 Klik pada kad untuk melihat jawapan
+                            </div>
+                        </div>
+
+                        <!-- Back Side (Answer) -->
+                        <div class="absolute inset-0 bg-gradient-to-br from-emerald-950 to-emerald-900 border-2 border-emerald-500 rounded-2xl p-6 flex flex-col justify-between shadow-2xl backface-hidden rotate-y-180 overflow-y-auto">
+                            <div class="flex justify-between items-center text-xs text-emerald-400 font-semibold">
+                                <span>SKEMA JAWAPAN LENGKAP</span>
+                                <span class="bg-emerald-500/10 text-emerald-300 px-2.5 py-1 rounded">CADANGAN JAWAPAN</span>
+                            </div>
+                            
+                            <div class="my-auto space-y-4 py-4">
+                                <div id="card-answer-content" class="space-y-4 text-sm text-left">
+                                    <!-- Dynamic answer inject -->
+                                </div>
+                            </div>
+                            
+                            <div class="text-center text-xs text-amber-500 font-medium border-t border-emerald-800/60 pt-2">
+                                🔄 Klik sekali lagi untuk melihat soalan semula
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Card Navigations -->
+                <div class="flex justify-between items-center mt-6">
+                    <button onclick="prevCard()" class="px-5 py-2.5 rounded-xl border border-amber-500/30 bg-emerald-900/50 hover:bg-emerald-800 text-amber-400 hover:text-amber-300 font-bold text-sm transition-all flex items-center gap-2">
+                        ← Kad Sebelum
+                    </button>
+                    <span id="card-counter" class="text-sm font-semibold text-emerald-300">
+                        1 / 8
+                    </span>
+                    <button onclick="nextCard()" class="px-5 py-2.5 rounded-xl border border-amber-500/30 bg-emerald-900/50 hover:bg-emerald-800 text-amber-400 hover:text-amber-300 font-bold text-sm transition-all flex items-center gap-2">
+                        Kad Seterusnya →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= KUIZ ANEKA PILIHAN VIEW ================= -->
+        <section id="view-kuiz" class="tab-view hidden space-y-8">
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="text-amber-400 text-sm font-bold tracking-widest uppercase">Mod Penilaian</span>
+                <h2 class="text-3xl font-serif font-bold text-white">Kuiz Latihan Kendiri</h2>
+                <p class="text-emerald-200">Uji pemahaman dan daya ingatan anda dengan 10 soalan aneka pilihan berdasarkan fakta sejarah yang telah dipelajari.</p>
+            </div>
+
+            <!-- Quiz Play Board -->
+            <div id="quiz-playboard" class="max-w-2xl mx-auto bg-emerald-900/40 border border-emerald-800 rounded-2xl p-6 md:p-8 shadow-2xl space-y-6">
+                <!-- Progress Header -->
+                <div class="flex justify-between items-center text-sm">
+                    <span id="quiz-question-number" class="text-amber-400 font-bold">SOALAN 1 DARIPADA 10</span>
+                    <span id="quiz-score-tracker" class="text-emerald-300 font-semibold">Skor: 0/10</span>
+                </div>
+                
+                <!-- Progress Bar -->
+                <div class="w-full bg-emerald-950 h-2 rounded-full overflow-hidden border border-emerald-800/50">
+                    <div id="quiz-progress-bar" class="bg-amber-500 h-full w-10% transition-all duration-300"></div>
+                </div>
+
+                <!-- Question Area -->
+                <div class="space-y-2">
+                    <span id="quiz-hint-btn" class="inline-block bg-amber-500/10 text-amber-300 text-xs px-2.5 py-1 rounded-full border border-amber-500/20">💡 Hint Tersedia</span>
+                    <h3 id="quiz-question-text" class="text-lg font-bold text-white leading-relaxed">
+                        Antara berikut, yang manakah merupakan dasar pengurusan Baitulmal oleh Khalifah Umar bin Abdul Aziz yang meneruskan dasar Khulafa al-Rasyidin?
+                    </h3>
+                </div>
+
+                <!-- Answer options -->
+                <div id="quiz-options-container" class="space-y-3">
+                    <!-- Option buttons will be dynamically injected here -->
+                </div>
+
+                <!-- Rationale Box (Hidden initially) -->
+                <div id="quiz-rationale-box" class="hidden bg-emerald-950 border border-emerald-800 rounded-xl p-4 space-y-2">
+                    <div class="flex items-center gap-2">
+                        <span id="rationale-badge" class="text-xs font-bold px-2.5 py-1 rounded">BETUL</span>
+                        <h4 class="text-sm font-bold text-white">Huraian Tambahan:</h4>
+                    </div>
+                    <p id="quiz-rationale-text" class="text-sm text-emerald-200 leading-relaxed">
+                        Semua dana Baitulmal diuruskan sebagai amanah Allah bukannya harta peribadi kerajaan dan pengisytiharan harta diwajibkan bagi memantapkan ketelusan.
+                    </p>
+                </div>
+
+                <!-- Hint Area (Expandable) -->
+                <div id="quiz-hint-box" class="hidden bg-amber-500/5 border border-amber-500/20 rounded-xl p-4 text-sm text-amber-300">
+                    <strong>Petunjuk:</strong> <span id="quiz-hint-text">Fikirkan tentang amanah Allah dan ketelusan pengurusan harta oleh kerajaan.</span>
+                </div>
+
+                <!-- Navigation buttons inside Quiz -->
+                <div class="flex justify-between items-center border-t border-emerald-800/50 pt-4">
+                    <button onclick="toggleHint()" class="text-xs text-amber-400 hover:text-amber-300 font-semibold flex items-center gap-1.5">
+                        <span>💡 Tunjukkan Petunjuk</span>
+                    </button>
+                    <button id="quiz-next-btn" disabled onclick="handleNextQuestion()" class="px-5 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 disabled:opacity-40 disabled:cursor-not-allowed text-emerald-950 font-bold text-sm transition-all">
+                        Soalan Seterusnya →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quiz Results Screen (Hidden initially) -->
+            <div id="quiz-results" class="hidden max-w-lg mx-auto bg-emerald-900/50 border-2 border-amber-500 rounded-3xl p-8 text-center space-y-6 shadow-2xl">
+                <span class="text-5xl">🏆</span>
+                <h3 class="font-serif text-2xl font-bold text-amber-400">Tahniah! Kuiz Selesai</h3>
+                <p class="text-emerald-200">Anda telah melengkapkan penilaian bagi topik ini. Berikut adalah rumusan prestasi anda:</p>
+                
+                <div class="bg-emerald-950 border border-emerald-800 rounded-2xl p-6 py-8">
+                    <span class="text-xs uppercase tracking-widest text-emerald-400 font-bold">Skor Keseluruhan</span>
+                    <div class="text-5xl font-bold text-white my-2" id="results-score-display">8 / 10</div>
+                    <p class="text-sm text-amber-300 mt-2 font-medium" id="results-feedback-message">Sangat Bagus! Anda menguasai subtopik ini dengan amat cemerlang.</p>
+                </div>
+
+                <div class="flex flex-col gap-3">
+                    <button onclick="restartQuiz()" class="w-full py-3 bg-amber-500 hover:bg-amber-400 text-emerald-950 font-bold rounded-xl transition-all shadow-lg shadow-amber-500/20">
+                        Cuba Sekali Lagi
+                    </button>
+                    <button onclick="switchTab('nota')" class="w-full py-3 bg-emerald-800 hover:bg-emerald-700 text-white font-semibold rounded-xl transition-all">
+                        Kembali ke Nota
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-emerald-800/80 bg-emerald-950 py-6 mt-12 text-center text-xs text-emerald-400">
+        <div class="max-w-6xl mx-auto px-4 space-y-2">
+            <p>© 2026 Gerbang Sejarah Islam (Tingkatan 6) • Direka khas untuk tujuan pembelajaran interaktif.</p>
+            <p class="text-emerald-500">Kandungan diselaraskan mengikut sukatan mata pelajaran Sejarah Islam (STPM).</p>
+        </div>
+    </footer>
+
+    <!-- JS Logic and Data -->
+    <script>
+        // --- DATA SECTION ---
+        
+        // 8 Original Subjective Questions from User for Flashcards
+        const flashcardsData = [
+            {
+                number: 1,
+                question: "Nyatakan dua dasar pengurusan Baitulmal yang dilaksanakan oleh Khalifah Umar bin Abdul Aziz yang merupakan penerusan dasar kerajaan Khulafa al-Rasyidin.",
+                answer: `
+                    <div class="space-y-3">
+                        <div>
+                            <span class="font-bold text-amber-400">I. Menguruskan dana-dana Islam yang disimpan melalui Baitulmal.</span>
+                            <p class="text-emerald-200 mt-1 pl-4 border-l-2 border-amber-500/40"><strong>Huraian:</strong> Antara sumber utama ialah zakat, ufti (jizyah), kharaj, cukai tanah (Usyur), cukai perdagangan, dan harta rampasan perang (Ganimah). Semua ini dianggap sebagai amanah Allah dan bukannya harta peribadi kerajaan.</p>
+                        </div>
+                        <div>
+                            <span class="font-bold text-amber-400">II. Ketelusan dalam pengurusan harta kerajaan.</span>
+                            <p class="text-emerald-200 mt-1 pl-4 border-l-2 border-amber-500/40"><strong>Huraian:</strong> Memastikan tiada penyalahgunaan kuasa dalam kalangan pegawai kerajaan yang menguruskan sumber Baitulmal, termasuklah mewajibkan pengisytiharan harta/kuasa.</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                number: 2,
+                question: "Jelaskan dua dasar percukaian Khalifah Umar bin Abdul Aziz sepanjang perkhidmatannya.",
+                answer: `
+                    <div class="space-y-3">
+                        <div>
+                            <span class="font-bold text-amber-400">I. Pengurusan semula sumber cukai.</span>
+                            <p class="text-emerald-200 mt-1 pl-4 border-l-2 border-amber-500/40"><strong>Huraian:</strong> Beliau menghapuskan cukai jizyah yang dikenakan kepada golongan Mawali (orang bukan Arab yang memeluk Islam) bagi menegakkan keadilan.</p>
+                        </div>
+                        <div>
+                            <span class="font-bold text-amber-400">II. Memperkukuhkan sumber Baitulmal.</span>
+                            <p class="text-emerald-200 mt-1 pl-4 border-l-2 border-amber-500/40"><strong>Huraian:</strong> Mengenakan cukai Kharaj ke atas semua pemilik tanah (tanah kharaj) tanpa mengira latar belakang agama mereka.</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                number: 3,
+                question: "Nyatakan dua dasar Khalifah Umar bin Abdul Aziz yang mencerminkan terbentuknya negara berkebajikan dalam konteks pengurusan aktiviti perdagangan.",
+                answer: `
+                    <div class="space-y-3">
+                        <div>
+                            <span class="font-bold text-amber-400">I. Merangsang dan merancakkan aktiviti perdagangan.</span>
+                            <p class="text-emerald-200 mt-1 pl-4 border-l-2 border-amber-500/40"><strong>Huraian:</strong> Menyediakan kemudahan asas kepada para pedagang seperti rumah persinggahan (hotel/karavan), tempat perlindungan sementara, dan kemudahan logistik.</p>
+                        </div>
+                        <div>
+                            <span class="font-bold text-amber-400">II. Penyelarasan sistem ekonomi.</span>
+                            <p class="text-emerald-200 mt-1 pl-4 border-l-2 border-amber-500/40"><strong>Huraian:</strong> Memastikan penyeragaman sistem sukat dan timbangan bagi menjamin keadilan dalam urus niaga serta mengelakkan penipuan di pasar.</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                number: 4,
+                question: "Jelaskan dua faktor yang membawa kepada perkembangan sektor perdagangan di India pada zaman pemerintahan Maharaja Aurangzeb.",
+                answer: `
+                    <div class="space-y-3">
+                        <div>
+                            <span class="font-bold text-amber-400">I. Menyediakan kemudahan infrastruktur.</span>
+                            <p class="text-emerald-200 mt-1 pl-4 border-l-2 border-amber-500/40"><strong>Huraian:</strong> Menaiktaraf laluan darat seperti jalan raya, membina pasar, menyediakan bekalan air bersih, dan memberikan jaminan keselamatan yang ketat kepada para pedagang.</p>
+                        </div>
+                        <div>
+                            <span class="font-bold text-amber-400">II. Mengadakan hubungan diplomatik dan perdagangan luar.</span>
+                            <p class="text-emerald-200 mt-1 pl-4 border-l-2 border-amber-500/40"><strong>Huraian:</strong> Meningkatkan aktiviti perdagangan antarabangsa dengan menjalinkan hubungan bersama kuasa Barat seperti Belanda, Portugis, British, dan Perancis.</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                number: 5,
+                question: "Nyatakan dua pembaharuan dasar percukaian yang dilaksanakan oleh Aurangzeb sepanjang pemerintahannya.",
+                answer: `
+                    <div class="space-y-3">
+                        <div>
+                            <span class="font-bold text-amber-400">I. Menghapuskan cukai-cukai tertentu yang membebankan rakyat.</span>
+                            <p class="text-emerald-200 mt-1 pl-4 border-l-2 border-amber-500/40"><strong>Huraian:</strong> Menghapuskan hampir 80 jenis cukai (cukai tidak syarie) seperti cukai pengangkutan (rahdari), cukai upacara keagamaan, dan cukai sewaan tanah perniagaan.</p>
+                        </div>
+                        <div>
+                            <span class="font-bold text-amber-400">II. Pelaksanaan semula cukai Jizyah.</span>
+                            <p class="text-emerald-200 mt-1 pl-4 border-l-2 border-amber-500/40"><strong>Huraian:</strong> Mengembalikan semula kutipan cukai jizyah ke atas golongan bukan Islam (Zimmi) setelah menilai keperluan politik, sosial, dan kewangan semasa negara.</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                number: 6,
+                question: "Nyatakan dua kesan penyebaran ilmu sains dan teknologi dari Andalus ke Eropah pada abad ke-8 Masihi hingga 15 Masihi.",
+                answer: `
+                    <div class="space-y-3">
+                        <div>
+                            <span class="font-bold text-amber-400">I. Pengaruh ilmu Islam dalam karya-karya tokoh Eropah.</span>
+                            <p class="text-emerald-200 mt-1 pl-4 border-l-2 border-amber-500/40"><strong>Huraian:</strong> Tokoh-tokoh Barat seperti Roger Bacon dan Leonardo da Vinci mendapat inspirasi dan rujukan utama daripada teks-teks ilmiah Arab/Islam.</p>
+                        </div>
+                        <div>
+                            <span class="font-bold text-amber-400">II. Perkembangan universiti dan sistem pendidikan tinggi di Eropah.</span>
+                            <p class="text-emerald-200 mt-1 pl-4 border-l-2 border-amber-500/40"><strong>Huraian:</strong> Penubuhan universiti awal di Eropah adalah terinspirasi daripada model institusi pengajian tinggi di Andalus, contohnya Universiti Toledo.</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                number: 7,
+                question: "Jelaskan dua faktor pengaliran ilmu sains dan teknologi dari Andalus ke Eropah pada abad ke-8 Masihi hingga 15 Masihi.",
+                answer: `
+                    <div class="space-y-3">
+                        <div>
+                            <span class="font-bold text-amber-400">I. Peranan dan naungan pemerintah Andalus.</span>
+                            <p class="text-emerald-200 mt-1 pl-4 border-l-2 border-amber-500/40"><strong>Huraian:</strong> Pemerintah seperti Abdul Rahman al-Nasir (dan al-Hakam II) memajukan kegiatan ilmu dengan membina banyak sekolah, institusi penulisan, perpustakaan besar, dan pusat pengajian.</p>
+                        </div>
+                        <div>
+                            <span class="font-bold text-amber-400">II. Hubungan diplomatik, perdagangan, dan aktiviti penterjemahan.</span>
+                            <p class="text-emerald-200 mt-1 pl-4 border-l-2 border-amber-500/40"><strong>Huraian:</strong> Membuka ruang pertukaran ilmu dan budaya di mana kota seperti Toledo dan Sicily menjadi titik pertemuan (pusat penterjemahan) antara tamadun Islam dan tamadun Barat.</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                number: 8,
+                question: "Nyatakan dua ilmu teknologi dari Andalus yang mengalir ke Eropah pada abad ke-8 hingga 15 Masihi.",
+                answer: `
+                    <div class="space-y-3">
+                        <div>
+                            <span class="font-bold text-amber-400">I. Teknologi Pertanian.</span>
+                            <p class="text-emerald-200 mt-1 pl-4 border-l-2 border-amber-500/40"><strong>Huraian:</strong> Pengenalan sistem irigasi (pengairan), kincir air, dan kincir angin yang menyumbang kepada peningkatan hasil pertanian serta guna semula tanah di Itali dan Sepanyol.</p>
+                        </div>
+                        <div>
+                            <span class="font-bold text-amber-400">II. Teknologi Navigasi dan Perkapalan.</span>
+                            <p class="text-emerald-200 mt-1 pl-4 border-l-2 border-amber-500/40"><strong>Huraian:</strong> Penyebaran instrumen dan alat pelayaran penting seperti astrolab, kompas, serta peta nautika (kartografi) ke benua Eropah yang memacu Zaman Penjelajahan mereka.</p>
+                        </div>
+                    </div>
+                `
+            }
+        ];
+
+        // 10 Custom MCQ Questions generated strictly from the provided text
+        const quizQuestions = [
+            {
+                question: "Manakah antara berikut menerangkan dasar pengurusan Baitulmal oleh Khalifah Umar bin Abdul Aziz yang selaras dengan zaman Khulafa al-Rasyidin?",
+                options: [
+                    { text: "Menganggap semua dana Baitulmal sebagai amanah Allah dan mengekalkan ketelusan dalam pengurusan.", isCorrect: true, rationale: "Betul! Zakat, jizyah, kharaj, usyur, dan ganimah dianggap sebagai amanah Allah, bukan hak peribadi kerajaan, serta pegawainya wajib isytihar harta." },
+                    { text: "Membenarkan penggunaan dana Baitulmal untuk kepentingan peribadi golongan bangsawan.", isCorrect: false, rationale: "Salah. Umar bin Abdul Aziz amat tegas dalam menghapuskan sebarang salah guna harta peribadi kerajaan." },
+                    { text: "Membiarkan semua harta cukai disimpan oleh pegawai gabenor tanpa pemantauan ketat.", isCorrect: false, rationale: "Salah. Baginda menekankan ketelusan dengan mewajibkan pengisytiharan harta dan menghalang salah guna kuasa." },
+                    { text: "Menggunakan dana Baitulmal secara mutlak bagi tujuan ketenteraan sahaja.", isCorrect: false, rationale: "Salah. Harta Baitulmal diuruskan secara seimbang mengikut pembahagian dana-dana syarie Islam." }
+                ],
+                hint: "Sifat utama pengurusan dana ini ialah menganggap ia amanah Tuhan serta memerlukan ketelusan para pegawai."
+            },
+            {
+                question: "Apakah tindakan Khalifah Umar bin Abdul Aziz bagi memastikan ketelusan pengurusan dalam kalangan pegawai Baitulmal?",
+                options: [
+                    { text: "Mengecualikan semua kakitangan daripada pemantauan undang-undang.", isCorrect: false, rationale: "Salah. Ini tidak mencerminkan ketelusan yang tinggi." },
+                    { text: "Mewajibkan pengisytiharan harta dan kuasa untuk mengelakkan penyalahgunaan.", isCorrect: true, rationale: "Betul! Umar bin Abdul Aziz mengarahkan pegawai untuk telus dengan menyisytiharkan harta mereka." },
+                    { text: "Memusatkan seluruh pentadbiran Baitulmal di kota Damsyik secara mutlak.", isCorrect: false, rationale: "Salah. Walaupun terpusat, pengisytiharan harta pegawailah yang menjamin nilai integriti ketelusan." },
+                    { text: "Menyerahkan urusan audit harta kepada wakil gereja bukan Islam.", isCorrect: false, rationale: "Salah. Audit dilakukan oleh wakil sah kerajaan yang telus dan berintegriti." }
+                ],
+                hint: "Pilih amalan integriti yang biasa digunakan untuk memantau pemilikan harta seseorang pegawai."
+            },
+            {
+                question: "Khalifah Umar bin Abdul Aziz telah melakukan pengurusan semula sumber cukai. Tindakan baginda terhadap cukai Jizyah golongan Mawali ialah...",
+                options: [
+                    { text: "Meningkatkan jumlah cukai bagi menaikkan hasil Baitulmal.", isCorrect: false, rationale: "Salah. Tindakan menaikkan cukai tersebut bercanggah dengan prinsip keadilan baginda." },
+                    { text: "Mengekalkan jizyah tetapi membenarkan mereka membayar secara ansuran.", isCorrect: false, rationale: "Salah. Cukai ini dibatalkan terus untuk golongan Mawali." },
+                    { text: "Menghapuskan terus kutipan cukai jizyah bagi menegakkan keadilan.", isCorrect: true, rationale: "Betul! Cukai jizyah ke atas golongan Mawali (orang bukan Arab yang memeluk Islam) dihapuskan demi keadilan." },
+                    { text: "Menggantikan cukai jizyah kepada cukai pengangkutan darat.", isCorrect: false, rationale: "Salah. Cukai tidak syarie diharamkan sama sekali oleh baginda." }
+                ],
+                hint: "Golongan Mawali adalah penganut Islam bukan Arab. Di bawah prinsip keadilan Islam, tiada jizyah dikenakan ke atas umat Islam."
+            },
+            {
+                question: "Menerusi dasar memperkukuh Baitulmal, siapakah golongan yang dikenakan cukai Kharaj ke atas tanah milik mereka?",
+                options: [
+                    { text: "Golongan bukan Islam sahaja tanpa melibatkan umat Islam.", isCorrect: false, rationale: "Salah. Cukai Kharaj dikenakan berasaskan pemilikan tanah tanpa mengira agama." },
+                    { text: "Semua pemilik tanah kharaj tanpa mengira latar belakang agama mereka.", isCorrect: true, rationale: "Betul! Pemilik tanah kharaj tertakluk kepada cukai ini bagi memperkukuhkan sumber Baitulmal." },
+                    { text: "Hanya pedagang-pedagang asing yang menyewa tanah pertanian sahaja.", isCorrect: false, rationale: "Salah. Kharaj difokuskan kepada pemilik tanah, bukan hanya pedagang penyewa." },
+                    { text: "Golongan bangsawan Arab sahaja.", isCorrect: false, rationale: "Salah. Dasar ini mencakupi semua pemilik tanah tanpa diskriminasi kaum." }
+                ],
+                hint: "Cukai kharaj dikaitkan dengan faktor tanah. Cari pilihan jawapan yang menekankan keadilan tanpa mengira status agama pemilik tanah."
+            },
+            {
+                question: "Bagaimanakah Khalifah Umar bin Abdul Aziz membuktikan pembentukan 'negara berkebajikan' dalam sektor perdagangan?",
+                options: [
+                    { text: "Menyedikan kemudahan asas (hotel/karavan) dan menyelaraskan sistem sukat dan timbangan.", isCorrect: true, rationale: "Betul! Kemudahan logistik disediakan dan sistem sukat serta timbangan diselaraskan bagi menjamin keadilan dalam urus niaga." },
+                    { text: "Melarang kemasukan pedagang asing dan mengenakan kawalan harga ketat.", isCorrect: false, rationale: "Salah. Sebaliknya, perdagangan digalakkan dengan mengekalkan pasaran yang adil." },
+                    { text: "Mewajibkan pedagang membayar cukai tambahan sewaan kedai.", isCorrect: false, rationale: "Salah. Cukai tambahan yang membebankan dilarang dalam sistem berkebajikan baginda." },
+                    { text: "Membeli semua stok barangan di pasar untuk disimpan di dalam stor negara.", isCorrect: false, rationale: "Salah. Monopoli pasaran oleh kerajaan tidak dilaksanakan." }
+                ],
+                hint: "Satu tindakan menyentuh aspek logistik/keselesaan penginapan manakala satu lagi menyentuh keadilan kuantiti barangan."
+            },
+            {
+                question: "Apakah pembaharuan infrastruktur yang dilakukan oleh Maharaja Aurangzeb di India bagi membantu para pedagang?",
+                options: [
+                    { text: "Menaiktaraf jalan raya, membina pasar, menyediakan air bersih, dan jaminan keselamatan ketat.", isCorrect: true, rationale: "Betul! Semua kemudahan fizikal dan aspek keselamatan tersebut dinaiktaraf untuk menyokong aktiviti perdagangan." },
+                    { text: "Mewajibkan pedagang menggunakan kenderaan milik diraja sahaja.", isCorrect: false, rationale: "Salah. Pedagang bebas menguruskan pengangkutan mereka sendiri." },
+                    { text: "Membina tembok sempadan yang tebal untuk menghalang pedagang asing masuk.", isCorrect: false, rationale: "Salah. Aurangzeb menjalinkan hubungan perdagangan luar dengan kuasa Barat." },
+                    { text: "Menghapuskan pasar-pasar tradisional di kawasan bandar.", isCorrect: false, rationale: "Salah. Aurangzeb menyokong perkembangan ekonomi dengan membina lebih banyak infrastruktur pasaran." }
+                ],
+                hint: "Fikirkan kemudahan asas yang diperlukan semasa menempuh perjalanan darat yang jauh di India."
+            },
+            {
+                question: "Sistem cukai di bawah Maharaja Aurangzeb telah dirombak. Antara cukai membebankan (tidak syarie) yang dihapuskan ialah...",
+                options: [
+                    { text: "Cukai Zakat dan Cukai Kharaj.", isCorrect: false, rationale: "Salah. Zakat dan Kharaj adalah cukai syarie yang dikekalkan." },
+                    { text: "Cukai pengangkutan (rahdari), cukai upacara keagamaan, dan cukai sewaan perniagaan.", isCorrect: true, rationale: "Betul! Hampir 80 jenis cukai yang membebankan termasuk rahdari dihentikan." },
+                    { text: "Cukai eksport rempah ratus sahaja.", isCorrect: false, rationale: "Salah. Pemansuhan merangkumi pelbagai jenis cukai tidak syarie berskala besar." },
+                    { text: "Cukai jizyah ke atas umat Islam.", isCorrect: false, rationale: "Salah. Jizyah tidak pernah dikenakan ke atas umat Islam dan ia bukan cukai tidak syarie." }
+                ],
+                hint: "Nama cukai pengangkutan darat tersebut ialah rahdari."
+            },
+            {
+                question: "Apakah alasan Maharaja Aurangzeb melaksanakan semula kutipan cukai Jizyah ke atas golongan Zimmi?",
+                options: [
+                    { text: "Selepas menilai keperluan politik, sosial, dan kewangan semasa negara.", isCorrect: true, rationale: "Betul! Dasar ini dipulihkan kembali bagi menyokong kestabilan dan pembiayaan negara berasaskan faktor realiti politik dan kewangan." },
+                    { text: "Untuk menghukum golongan bukan Islam kerana sering mencetuskan pemberontakan.", isCorrect: false, rationale: "Salah. Jizyah dikutip secara sistematik atas dasar kewangan dan pentadbiran, bukan sebagai alat hukuman emosi." },
+                    { text: "Kerana didesak oleh kuasa-kuasa pedagang Barat.", isCorrect: false, rationale: "Salah. Kuasa Barat (Belanda, British) tidak mengawal polisi dalaman empayar Mughal." },
+                    { text: "Membuktikan bahawa empayar Mughal tidak memerlukan perdagangan luar.", isCorrect: false, rationale: "Salah. Hubungan dagangan luar tetap dikekalkan oleh baginda." }
+                ],
+                hint: "Sesuatu polisi kewangan diambil selepas kerajaan menilai aspek dana negara, keadaan masyarakat, dan kedudukan politik semasa."
+            },
+            {
+                question: "Tokoh sains dan intelektual Barat manakah yang mendapat inspirasi utama daripada karya ilmiah Islam dari Andalus?",
+                options: [
+                    { text: "Isaac Newton dan Albert Einstein.", isCorrect: false, rationale: "Salah. Tokoh-tokoh ini hidup pada era yang jauh lebih lewat (Zaman Moden)." },
+                    { text: "Roger Bacon dan Leonardo da Vinci.", isCorrect: true, rationale: "Betul! Dua tokoh terkenal Eropah ini memanfaatkan teks saintifik Arab-Islam sebagai rujukan utama karya mereka." },
+                    { text: "Socrates dan Plato.", isCorrect: false, rationale: "Salah. Mereka adalah tokoh falsafah Yunani Kuno yang hidup sebelum kedatangan tamadun Islam." },
+                    { text: "Galileo Galilei dan Charles Darwin.", isCorrect: false, rationale: "Salah. Darwin dan Galileo tidak dicatatkan mendapat rujukan primer langsung zaman Andalus dalam skema ini." }
+                ],
+                hint: "Salah seorang tokoh ini terkenal dengan lukisan lakarannya yang genius dan seorang lagi merupakan perintis kaedah saintifik Eropah."
+            },
+            {
+                question: "Apakah sumbangan teknologi pertanian dari Andalus yang membawa perkembangan guna semula tanah di Itali dan Sepanyol?",
+                options: [
+                    { text: "Penggunaan jentera menuai moden yang digerakkan oleh wap air.", isCorrect: false, rationale: "Salah. Teknologi wap hanya muncul semasa Revolusi Perindustrian Eropah lewat abad ke-18." },
+                    { text: "Sistem pembasmian makhluk perosak berasaskan bahan kimia organik.", isCorrect: false, rationale: "Salah. Teknologi kawalan serangga kimia moden belum wujud pada era tersebut." },
+                    { text: "Sistem irigasi (pengairan), kincir air, dan kincir angin.", isCorrect: true, rationale: "Betul! Penyebaran kaedah pengairan dan kincir ini melonjakkan hasil tani serta mengoptimumkan tanah pertanian di Eropah." },
+                    { text: "Sistem tanaman hidroponik moden di kawasan tertutup.", isCorrect: false, rationale: "Salah. Kaedah hidroponik moden bukanlah teknologi tradisional yang dialirkan dari Andalus." }
+                ],
+                hint: "Fikirkan cara tradisional yang membolehkan air dialirkan ke kawasan tanaman yang jauh dari sungai."
+            }
+        ];
+
+        // --- APP STATE ---
+        let currentTab = 'nota';
+        let currentCardIndex = 0;
+        let isCardFlipped = false;
+        
+        let quizCurrentIndex = 0;
+        let quizScore = 0;
+        let quizSelectedOptionIndex = null;
+
+        // --- TAB SWITCHER LOGIC ---
+        function switchTab(tabId) {
+            currentTab = tabId;
+            
+            // Hide all views
+            document.querySelectorAll('.tab-view').forEach(view => {
+                view.classList.add('hidden');
+            });
+            
+            // Deactivate all buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-amber-500', 'text-emerald-950', 'shadow-md');
+                btn.classList.add('text-emerald-300', 'hover:text-emerald-50');
+            });
+            
+            // Show active view & activate button
+            document.getElementById(`view-${tabId}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            activeBtn.classList.remove('text-emerald-300', 'hover:text-emerald-50');
+            activeBtn.classList.add('bg-amber-500', 'text-emerald-950', 'shadow-md');
+
+            // Reset states if entering specific mode
+            if (tabId === 'kad') {
+                resetFlashcard();
+            } else if (tabId === 'kuiz') {
+                restartQuiz();
+            }
+        }
+
+        // --- FLASHCARD LOGIC ---
+        function resetFlashcard() {
+            currentCardIndex = 0;
+            isCardFlipped = false;
+            updateFlashcardUI();
+        }
+
+        function updateFlashcardUI() {
+            const card = flashcardsData[currentCardIndex];
+            const innerElement = document.getElementById('flashcard-inner');
+            
+            // Unflip card animation first
+            innerElement.classList.remove('rotate-y-180');
+            isCardFlipped = false;
+
+            // Update contents with short timeout to allow unflip transition
+            setTimeout(() => {
+                document.getElementById('card-index-label').innerText = `SOALAN ${card.number} DARIPADA ${flashcardsData.length}`;
+                document.getElementById('card-question-text').innerText = card.question;
+                document.getElementById('card-answer-content').innerHTML = card.answer;
+                document.getElementById('card-counter').innerText = `${card.number} / ${flashcardsData.length}`;
+            }, 150);
+        }
+
+        function flipCard() {
+            const innerElement = document.getElementById('flashcard-inner');
+            isCardFlipped = !isCardFlipped;
+            if (isCardFlipped) {
+                innerElement.classList.add('rotate-y-180');
+            } else {
+                innerElement.classList.remove('rotate-y-180');
+            }
+        }
+
+        function nextCard() {
+            if (currentCardIndex < flashcardsData.length - 1) {
+                currentCardIndex++;
+            } else {
+                currentCardIndex = 0; // Loop back
+            }
+            updateFlashcardUI();
+        }
+
+        function prevCard() {
+            if (currentCardIndex > 0) {
+                currentCardIndex--;
+            } else {
+                currentCardIndex = flashcardsData.length - 1; // Loop to end
+            }
+            updateFlashcardUI();
+        }
+
+        // --- MCQ QUIZ LOGIC ---
+        function restartQuiz() {
+            quizCurrentIndex = 0;
+            quizScore = 0;
+            quizSelectedOptionIndex = null;
+            
+            document.getElementById('quiz-playboard').classList.remove('hidden');
+            document.getElementById('quiz-results').classList.add('hidden');
+            
+            loadQuizQuestion();
+        }
+
+        function loadQuizQuestion() {
+            const q = quizQuestions[quizCurrentIndex];
+            quizSelectedOptionIndex = null;
+            
+            // Update Headers & Indicators
+            document.getElementById('quiz-question-number').innerText = `SOALAN ${quizCurrentIndex + 1} DARIPADA ${quizQuestions.length}`;
+            document.getElementById('quiz-score-tracker').innerText = `Skor: ${quizScore}/${quizQuestions.length}`;
+            
+            const progressPercent = ((quizCurrentIndex + 1) / quizQuestions.length) * 100;
+            document.getElementById('quiz-progress-bar').style.width = `${progressPercent}%`;
+
+            // Set text
+            document.getElementById('quiz-question-text').innerText = q.question;
+            document.getElementById('quiz-hint-text').innerText = q.hint;
+            
+            // Reset boxes
+            document.getElementById('quiz-rationale-box').classList.add('hidden');
+            document.getElementById('quiz-hint-box').classList.add('hidden');
+            document.getElementById('quiz-next-btn').disabled = true;
+
+            // Generate options
+            const container = document.getElementById('quiz-options-container');
+            container.innerHTML = '';
+            
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-4 rounded-xl border border-emerald-800 bg-emerald-900/20 hover:bg-emerald-900/60 transition-all text-sm font-medium flex items-start gap-3 text-emerald-100 group";
+                btn.onclick = () => selectOption(idx);
+                
+                // Alphabet prefix
+                const prefix = ['A', 'B', 'C', 'D'][idx];
+                btn.innerHTML = `
+                    <span class="flex-shrink-0 w-6 h-6 rounded-full bg-emerald-850 border border-emerald-700 text-xs font-bold flex items-center justify-center text-amber-400 group-hover:border-amber-400 transition-colors">
+                        ${prefix}
+                    </span>
+                    <span class="flex-grow pt-0.5">${opt.text}</span>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function selectOption(index) {
+            // If already answered, ignore further clicks
+            if (quizSelectedOptionIndex !== null) return;
+            
+            quizSelectedOptionIndex = index;
+            const q = quizQuestions[quizCurrentIndex];
+            const isCorrect = q.options[index].isCorrect;
+            
+            if (isCorrect) quizScore++;
+
+            // Visual feedback on options
+            const container = document.getElementById('quiz-options-container');
+            const buttons = container.children;
+            
+            q.options.forEach((opt, idx) => {
+                const btn = buttons[idx];
+                const badge = btn.querySelector('span');
+                
+                // Remove default hover states
+                btn.classList.remove('hover:bg-emerald-900/60');
+                
+                if (opt.isCorrect) {
+                    // Highlight correct
+                    btn.classList.add('bg-emerald-500/10', 'border-emerald-500', 'text-emerald-300');
+                    badge.classList.remove('bg-emerald-850', 'border-emerald-700', 'text-amber-400');
+                    badge.classList.add('bg-emerald-500', 'border-emerald-500', 'text-emerald-950');
+                } else if (idx === index) {
+                    // Highlight wrong selection
+                    btn.classList.add('bg-red-500/10', 'border-red-500', 'text-red-300');
+                    badge.classList.remove('bg-emerald-850', 'border-emerald-700', 'text-amber-400');
+                    badge.classList.add('bg-red-500', 'border-red-500', 'text-white');
+                } else {
+                    btn.style.opacity = '0.5';
+                }
+            });
+
+            // Show rationale card
+            const rBox = document.getElementById('quiz-rationale-box');
+            const rBadge = document.getElementById('rationale-badge');
+            const rText = document.getElementById('quiz-rationale-text');
+            
+            rBox.classList.remove('hidden');
+            rText.innerText = q.options[index].rationale;
+            
+            if (isCorrect) {
+                rBadge.innerText = "BETUL";
+                rBadge.className = "text-xs font-bold px-2.5 py-1 rounded bg-emerald-500 text-emerald-950";
+            } else {
+                rBadge.innerText = "SALAH";
+                rBadge.className = "text-xs font-bold px-2.5 py-1 rounded bg-red-500 text-white";
+            }
+
+            // Enable next button
+            document.getElementById('quiz-next-btn').disabled = false;
+            // Update Score Tracker immediately
+            document.getElementById('quiz-score-tracker').innerText = `Skor: ${quizScore}/${quizQuestions.length}`;
+        }
+
+        function toggleHint() {
+            if (quizSelectedOptionIndex !== null) return; // Disable hints after answering
+            const box = document.getElementById('quiz-hint-box');
+            box.classList.toggle('hidden');
+        }
+
+        function handleNextQuestion() {
+            if (quizCurrentIndex < quizQuestions.length - 1) {
+                quizCurrentIndex++;
+                loadQuizQuestion();
+            } else {
+                showQuizResults();
+            }
+        }
+
+        function showQuizResults() {
+            document.getElementById('quiz-playboard').classList.add('hidden');
+            document.getElementById('quiz-results').classList.remove('hidden');
+            
+            // Score Display
+            document.getElementById('results-score-display').innerText = `${quizScore} / ${quizQuestions.length}`;
+            
+            // Dynamic Message
+            const msgEl = document.getElementById('results-feedback-message');
+            const pct = (quizScore / quizQuestions.length) * 100;
+            if (pct >= 80) {
+                msgEl.innerText = "Sangat Bagus! Anda menguasai subtopik ini dengan amat cemerlang. Bersedia untuk Skor A dalam STPM!";
+                msgEl.className = "text-sm text-emerald-300 mt-2 font-medium";
+            } else if (pct >= 50) {
+                msgEl.innerText = "Usaha yang baik! Cuba ulang kaji semula nota ringkas dan kad imbasan sebelum mencuba lagi sekali.";
+                msgEl.className = "text-sm text-amber-300 mt-2 font-medium";
+            } else {
+                msgEl.innerText = "Jangan putus asa! Sejarah memerlukan pembacaan berulang kali. Mari kita baca nota semula dan cuba lagi.";
+                msgEl.className = "text-sm text-red-300 mt-2 font-medium";
+            }
+        }
+
+        // Initialize App on Load
+        window.onload = () => {
+            switchTab('nota');
+        };
+    </script>
+</body>
+</html>
